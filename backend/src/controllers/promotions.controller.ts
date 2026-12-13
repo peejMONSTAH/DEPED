@@ -26,6 +26,7 @@ import { config } from '../config';
 import { hashPassword, validatePasswordComplexity } from '../utils/hash.util';
 import { checkPromotionEligibility, resolveCanonicalPosition } from '../utils/deped.util';
 import { logger } from '../utils/logger';
+import { normalizeCsForm9, withoutStorageKeys } from '../utils/cs-form-9.util';
 import { applicantNumberFor } from '../utils/applicant-number.util';
 import { applicationWindow, isWithinApplicationWindow } from '../utils/promotion-window.util';
 import { CarDocumentService, CarDataIncompleteError, CarCycleNotFoundError } from '../services/car-document.service';
@@ -235,6 +236,7 @@ export const getPromotionCycles = async (req: Request, res: Response): Promise<v
 
     return {
       ...cycle,
+      rulesConfigurationJson: withoutStorageKeys(cycle.rulesConfigurationJson),
       applicantCount: cycle._count?.promotionApplications || 0,
       hasApplied: Boolean(myApp),
       hasChecklist,
@@ -318,7 +320,9 @@ export const createPromotionCycle = async (req: Request, res: Response): Promise
           startDate: parsedStartDate,
           endDate: parsedEndDate,
           status: initialStatus,
-          rulesConfigurationJson: rulesConfigurationJson || null,
+          rulesConfigurationJson: rulesConfigurationJson
+            ? { ...rulesConfigurationJson, csForm9: normalizeCsForm9(rulesConfigurationJson.csForm9) ?? undefined, postingFile: undefined }
+            : null,
         },
       });
 
@@ -468,7 +472,12 @@ export const updatePromotionCycle = async (req: Request, res: Response): Promise
       data: {
         ...(targetStatus && { status: targetStatus as PromotionCycleStatus }),
         ...(endDate && { endDate: new Date(endDate) }),
-        ...(rulesConfigurationJson && { rulesConfigurationJson }),
+        // The attached posting is managed only by its own endpoint; an edit sent from the browser never carries its storage key.
+        ...(rulesConfigurationJson && { rulesConfigurationJson: {
+          ...rulesConfigurationJson,
+          csForm9: rulesConfigurationJson.csForm9 === undefined ? undefined : normalizeCsForm9(rulesConfigurationJson.csForm9) ?? undefined,
+          postingFile: ((previousCycle?.rulesConfigurationJson as Record<string, any> | null)?.postingFile) ?? undefined,
+        } }),
       },
     });
 

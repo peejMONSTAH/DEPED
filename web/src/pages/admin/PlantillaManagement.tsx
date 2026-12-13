@@ -17,6 +17,8 @@ import { matchesLocation, schoolAfterDistrictChange, schoolOptionsFor } from '..
 import { Building2, Users, Search, Plus, Trash2, Edit, UserCheck, UserMinus, Sparkles, TrendingUp, CheckCircle2, AlertCircle, HelpCircle, Award, ArrowRight, RefreshCw, X, Briefcase } from 'lucide-react';
 import './sysadmin-pages.css';
 import { clickable } from '../../a11y/clickable';
+import { CsForm9Fields } from '../../components/promotions/CsForm9Fields';
+import { CsForm9, attachPosting, csForm9ForItem, emptyCsForm9, rememberSignatory } from '../../components/promotions/csForm9';
 
 interface OccupantPersonnel {
   id: number;
@@ -191,6 +193,8 @@ export const PlantillaManagement: React.FC = () => {
     new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
   );
   const [cycleMaxApplicants, setCycleMaxApplicants] = useState(10);
+  const [cycleForm9, setCycleForm9] = useState<CsForm9>(emptyCsForm9);
+  const [cyclePosting, setCyclePosting] = useState<File | null>(null);
 
   // Fetch Plantillas
   const fetchPlantillas = useCallback(async () => {
@@ -483,6 +487,8 @@ export const PlantillaManagement: React.FC = () => {
     setCycleStartDate(new Date().toISOString().split('T')[0]);
     setCycleEndDate(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]);
     setCycleMaxApplicants(10);
+    setCycleForm9(csForm9ForItem({ ...item, district: item.division?.includes('District 6') ? 'District 6' : 'District 1' }));
+    setCyclePosting(null);
     setShowLaunchCycleModal(true);
   };
 
@@ -510,10 +516,16 @@ export const PlantillaManagement: React.FC = () => {
           maxApplicants: Number(cycleMaxApplicants) || 10,
           vacantPositions: 1,
           plantillaItemNumbers: [selectedPlantillaForCycle.itemNumber],
+          csForm9: cycleForm9,
         },
       };
 
-      await apiClient.post('/promotions/cycles', payload);
+      const created = (await apiClient.post('/promotions/cycles', payload)).data?.data;
+      rememberSignatory(cycleForm9);
+      if (cyclePosting && created?.id) {
+        try { await attachPosting(created.id, cyclePosting); }
+        catch (err: any) { addToast(`The cycle started, but the published form was not attached: ${err.message} Attach it again from Promotions.`, 'WARNING'); }
+      }
       addToast(
         `Active merit promotion cycle launched for Plantilla Item '${selectedPlantillaForCycle.itemNumber}'! Applicants can now apply.`,
         'SUCCESS'
@@ -1258,7 +1270,7 @@ export const PlantillaManagement: React.FC = () => {
       {/* MODAL 3: LAUNCH MERIT PROMOTION CYCLE FOR VACANT PLANTILLA */}
       {showLaunchCycleModal && selectedPlantillaForCycle && (
         <ModalOverlay onDismiss={() => setShowLaunchCycleModal(false)} className="modal-overlay" style={{ zIndex: 1100 }}>
-          <div className="modal animate-scale-in" style={{ maxWidth: '580px', borderRadius: '16px', background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.35)', overflow: 'hidden' }}>
+          <div className="modal animate-scale-in" style={{ maxWidth: '760px', width: '96vw', maxHeight: '92vh', display: 'flex', flexDirection: 'column', borderRadius: '16px', background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.35)', overflow: 'hidden' }}>
             <div className="modal-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg-tertiary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--color-primary)', textTransform: 'uppercase' }}>
@@ -1273,7 +1285,7 @@ export const PlantillaManagement: React.FC = () => {
               </button>
             </div>
 
-            <form onSubmit={handleLaunchCycleSubmit} style={{ padding: '20px' }}>
+            <form onSubmit={handleLaunchCycleSubmit} style={{ padding: '20px', overflowY: 'auto' }}>
               <div style={{ background: 'rgba(59, 130, 246, 0.08)', padding: '14px 16px', borderRadius: '10px', marginBottom: '16px', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
                 <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#2F7D52', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   Target Plantilla Position
@@ -1349,6 +1361,10 @@ export const PlantillaManagement: React.FC = () => {
                     style={{ fontSize: '0.8125rem' }}
                   />
                 </div>
+              </div>
+
+              <div style={{ marginTop: '18px' }}>
+                <CsForm9Fields value={cycleForm9} onChange={setCycleForm9} file={cyclePosting} onFile={setCyclePosting} />
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--color-border)' }}>

@@ -35,3 +35,13 @@
 .vac__box + .vac__muted, .vac__box + .vac__tools { margin-top: 12px; }
 .vac__why { padding: 0; border: 0; background: none; font: inherit; font-size: .875rem; font-weight: 700; color: #8A3A0B; text-decoration: underline; cursor: pointer; min-height: 28px; }
 .vac__why:focus-visible { outline: 2px solid #8A3A0B; outline-offset: 2px; border-radius: 4px; }
+
+/* Qualification standards from CS Form No. 9, inside the open item dialog. */
+.vac-qs { display: grid; gap: 10px; }
+.app-dialog .vac-qs h3 { margin: 4px 0 0 !important; font-size: 1.125rem !important; font-weight: 800 !important; }
+.vac-qs dl { margin: 0; display: grid; border: 1px solid #E6EDE8; border-radius: 16px; overflow: hidden; }
+.vac-qs dl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 12px 16px; border-top: 1px solid #E6EDE8; }
+.vac-qs dl > div:first-child { border-top: 0; }
+.vac-qs dt { font-weight: 700; color: #5F6F64; }
+.vac-qs dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .vac-qs dl > div { grid-template-columns: 1fr; gap: 2px; } }

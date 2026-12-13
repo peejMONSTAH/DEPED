@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200"><title>Digital 201 — Android APK and Web Deployment Diagram</title><desc>Personnel install the Android APK from MediaFire. Android and web clients connect to the Railway backend through HTTPS REST and server-sent events. Railway hosts the React frontend and Express backend. The backend connects to Supabase PostgreSQL, private Supabase Storage, and Mailtrap.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#222"/></marker></defs><g fill="#161616">
+<g fill="white" stroke="#202020" stroke-width="2.5"><circle cx="770" cy="35" r="14"/><path d="M770,49v42m-28,-26h56m-28,26l-24,32m24,-32l24,32" fill="none"/></g>
+<text x="770" y="151" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="21"><tspan x="770" dy="0">«actor»</tspan><tspan x="770" dy="25.62">Teaching and Non-Teaching</tspan><tspan x="770" dy="25.62">Personnel</tspan></text>
+<g fill="white" stroke="#202020" stroke-width="2.5"><circle cx="1300" cy="35" r="14"/><path d="M1300,49v42m-28,-26h56m-28,26l-24,32m24,-32l24,32" fill="none"/></g>
+<text x="1300" y="151" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="21"><tspan x="1300" dy="0">«actor»</tspan><tspan x="1300" dy="25.62">Teaching and Non-Teaching Personnel,</tspan><tspan x="1300" dy="25.62">AO II / HRMO / System Administrator</tspan></text>
+<path d="M770 204V237" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1300 204V237" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M70,245l16,-16h390v230l-16,16M460,245l16,-16M70,245h390v230H70Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="265" y="271" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="265" dy="0">«externalService»</tspan></text>
+<text x="265" y="300" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="265" dy="0">MediaFire / APK Distribution</tspan></text>
+<rect x="92" y="319" width="346" height="134" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="265" y="343" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18"><tspan x="265" dy="0">«artifact»</tspan></text>
+<text x="265" y="369" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="22" font-weight="bold"><tspan x="265" dy="0">Digital 201 Android APK</tspan></text>
+<text x="265" y="398" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="20"><tspan x="265" dy="0">Release build · v1.1.1</tspan><tspan x="265" dy="24.4">Installable .apk package</tspan></text>
+<path d="M585,245l16,-16h370v230l-16,16M955,245l16,-16M585,245h370v230H585Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="770" y="271" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="770" dy="0">«device»</tspan></text>
+<text x="770" y="300" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="770" dy="0">Android Mobile Phone</tspan></text>
+<rect x="607" y="319" width="326" height="134" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="770" y="343" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18"><tspan x="770" dy="0">«artifact»</tspan></text>
+<text x="770" y="369" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="22" font-weight="bold"><tspan x="770" dy="0">Digital 201 Mobile App</tspan></text>
+<text x="770" y="398" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="20"><tspan x="770" dy="0">Flutter Android application</tspan><tspan x="770" dy="24.4">Personnel access</tspan></text>
+<path d="M1090,245l16,-16h430v230l-16,16M1520,245l16,-16M1090,245h430v230H1090Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="1305" y="271" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="1305" dy="0">«device»</tspan></text>
+<text x="1305" y="300" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="1305" dy="0">Desktop / Laptop Computer</tspan></text>
+<rect x="1112" y="315" width="386" height="142" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="1305" y="341" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="20"><tspan x="1305" dy="0">«executionEnvironment»</tspan><tspan x="1305" dy="24.4">Web Browser</tspan></text>
+<rect x="1134" y="380" width="342" height="63" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="1305" y="398" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="16"><tspan x="1305" dy="0">«artifact»</tspan></text>
+<text x="1305" y="420" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="21" font-weight="bold"><tspan x="1305" dy="0">React Web Application</tspan></text>
+<path d="M460 363H585" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="464" y="291" width="120" height="60" fill="white"/>
+<text x="524" y="311" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="524" dy="0">HTTPS / APK</tspan><tspan x="524" dy="23.18">download &amp; install</tspan></text>
+<rect x="50" y="570" width="1490" height="330" fill="white" stroke="#222" stroke-width="2"/>
+<text x="75" y="607" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="27" font-weight="bold"><tspan x="75" dy="0">Cloud Deployment Environment</tspan></text>
+<rect x="75" y="631" width="953" height="247" fill="white" stroke="#555" stroke-width="1.5"/>
+<text x="97" y="662" text-anchor="start" font-family="Times New Roman, Times, serif" font-size="24" font-weight="bold"><tspan x="97" dy="0">Railway Hosting Environment</tspan></text>
+<path d="M105,696l16,-16h335v160l-16,16M440,696l16,-16M105,696h335v160H105Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="272.5" y="722" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="272.5" dy="0">«executionEnvironment»</tspan></text>
+<text x="272.5" y="751" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="272.5" dy="0">Frontend Service</tspan></text>
+<rect x="123" y="762" width="299" height="76" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="272.5" y="780" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="16"><tspan x="272.5" dy="0">«artifact»</tspan></text>
+<text x="272.5" y="802" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="21" font-weight="bold"><tspan x="272.5" dy="0">React Website</tspan></text>
+<text x="272.5" y="825" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18"><tspan x="272.5" dy="0">Nginx · Vite build files</tspan></text>
+<path d="M590,696l16,-16h405v160l-16,16M995,696l16,-16M590,696h405v160H590Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="792.5" y="722" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="792.5" dy="0">«executionEnvironment»</tspan></text>
+<text x="792.5" y="751" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="792.5" dy="0">Backend Service</tspan></text>
+<rect x="608" y="762" width="369" height="76" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="792.5" y="780" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="16"><tspan x="792.5" dy="0">«artifact»</tspan></text>
+<text x="792.5" y="802" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="21" font-weight="bold"><tspan x="792.5" dy="0">Node.js / Express API</tspan></text>
+<text x="792.5" y="825" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18"><tspan x="792.5" dy="0">JWT · workflow · SSE · OCR</tspan></text>
+<path d="M1080,645l16,-16h420v210l-16,16M1500,645l16,-16M1080,645h420v210H1080Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="1290" y="671" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="1290" dy="0">«externalService»</tspan></text>
+<text x="1290" y="700" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="1290" dy="0">Supabase PostgreSQL</tspan></text>
+<rect x="1100" y="713" width="380" height="121" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="1290" y="737" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18"><tspan x="1290" dy="0">«artifact»</tspan></text>
+<text x="1290" y="763" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="22" font-weight="bold"><tspan x="1290" dy="0">Digital 201 Database</tspan></text>
+<text x="1290" y="792" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="20"><tspan x="1290" dy="0">Accounts · personnel records</tspan><tspan x="1290" dy="24.4">Applications · transactions · audit</tspan></text>
+<path d="M770 475V680" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="645" y="513" width="250" height="36" fill="white"/>
+<text x="770" y="533" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="770" dy="0">HTTPS / REST API + SSE</tspan></text>
+<path d="M1245 475V540H273V680" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="250" y="513" width="210" height="36" fill="white"/>
+<text x="355" y="533" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="355" dy="0">HTTPS / Web files</tspan></text>
+<path d="M1390 475V562H1015V672H930V680" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="1167" y="534" width="250" height="36" fill="white"/>
+<text x="1292" y="554" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="1292" dy="0">HTTPS / REST API + SSE</tspan></text>
+<path d="M440 801H590" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="448" y="722" width="132" height="60" fill="white"/>
+<text x="514" y="742" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="514" dy="0">API requests</tspan><tspan x="514" dy="23.18">(HTTPS)</tspan></text>
+<path d="M995 747H1080" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="985" y="664" width="130" height="60" fill="white"/>
+<text x="1050" y="684" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="1050" dy="0">PostgreSQL</tspan><tspan x="1050" dy="23.18">/ Prisma</tspan></text>
+<path d="M100,1000l16,-16h510v165l-16,16M610,1000l16,-16M100,1000h510v165H100Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="355" y="1026" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="355" dy="0">«externalService»</tspan></text>
+<text x="355" y="1055" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="355" dy="0">Supabase Storage</tspan></text>
+<rect x="120" y="1068" width="470" height="77" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="355" y="1086" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="16"><tspan x="355" dy="0">«artifact»</tspan></text>
+<text x="355" y="1108" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="21" font-weight="bold"><tspan x="355" dy="0">Private Document Bucket</tspan></text>
+<text x="355" y="1131" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18"><tspan x="355" dy="0">201 files and requirement attachments</tspan></text>
+<path d="M1000,1000l16,-16h510v165l-16,16M1510,1000l16,-16M1000,1000h510v165H1000Z" fill="white" stroke="#202020" stroke-width="2"/>
+<text x="1255" y="1026" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="1255" dy="0">«externalService»</tspan></text>
+<text x="1255" y="1055" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="25" font-weight="bold"><tspan x="1255" dy="0">Mailtrap</tspan></text>
+<rect x="1020" y="1068" width="470" height="77" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="1255" y="1086" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="16"><tspan x="1255" dy="0">«artifact»</tspan></text>
+<text x="1255" y="1108" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="21" font-weight="bold"><tspan x="1255" dy="0">Transactional Email Service</tspan></text>
+<text x="1255" y="1131" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18"><tspan x="1255" dy="0">Setup links · codes · workflow notices</tspan></text>
+<path d="M700 856V945H355V984" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="359" y="923" width="220" height="36" fill="white"/>
+<text x="469" y="943" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="469" dy="0">HTTPS / Storage API</tspan></text>
+<path d="M880 856V945H1255V984" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1023" y="923" width="210" height="36" fill="white"/>
+<text x="1128" y="943" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="19"><tspan x="1128" dy="0">HTTPS API / SMTP</tspan></text>
+</g></svg>

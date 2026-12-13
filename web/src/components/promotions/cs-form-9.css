@@ -1,0 +1,18 @@
+/* CS Form No. 9 fields. index.css forces input and heading styles with !important, so a few overrides need it too. */
+.csf9 { border: 1px solid #DCE6DE; border-radius: 16px; padding: 18px 20px 20px; margin: 0; display: grid; gap: 10px; background: #FAFCFA; min-width: 0; }
+.csf9 legend { padding: 0 8px; font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2F7D52; }
+.csf9 h4 { margin: 8px 0 0 !important; font-size: 1.0625rem !important; font-weight: 800 !important; color: #1F3A2C !important; }
+.csf9__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.csf9__field { display: grid; gap: 4px; min-width: 0; }
+.csf9__field.is-wide { grid-column: 1 / -1; }
+.csf9__field > span { font-size: 0.9375rem; font-weight: 700; color: #36463B; }
+.csf9__field > span b { color: #A1263A; }
+.csf9__field small { font-size: 0.875rem; color: #5F6F64; }
+.csf9.csf9 .csf9__field .form-control { font-size: 1rem !important; min-height: 44px; background: #FFFFFF !important; }
+.csf9.csf9 .csf9__field textarea.form-control { min-height: 0; resize: vertical; line-height: 1.4; }
+.csf9__file { display: grid; gap: 6px; padding: 14px 16px; border: 1.5px dashed #B9CDBF; border-radius: 14px; background: #FFFFFF; cursor: pointer; }
+.csf9__file span { font-size: 0.9375rem; color: #46574C; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .csf9 { padding: 14px; }
+  .csf9__grid { grid-template-columns: 1fr; }
+}

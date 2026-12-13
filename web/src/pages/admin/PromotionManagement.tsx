@@ -37,6 +37,9 @@ import { cycleBlockReason, cycleMoves, isCancelled, isCycleReadOnly, nextCycleAc
 import type { CycleCounts, CycleMove, StageKey } from '../../promotions/cycleCapability';
 import './cycle-detail.css';
 import { LoadFailure, StaleNotice } from '../../components/common/LoadFailure';
+import { CsForm9Dialog } from '../../components/promotions/CsForm9Dialog';
+import { CsForm9Fields } from '../../components/promotions/CsForm9Fields';
+import { CsForm9, attachPosting, csForm9ForItem, emptyCsForm9, missingCsForm9, rememberSignatory } from '../../components/promotions/csForm9';
 
 const STAGE_TAB: Record<StageKey, 'LEADERBOARD' | 'AO_RATING' | 'HRMO_RANKING' | 'HR_SELECTION' | 'CAR'> = {
   APPLICANTS: 'LEADERBOARD', REQUIREMENTS: 'AO_RATING', DELIBERATION: 'HRMO_RANKING', SELECTION: 'HR_SELECTION', CAR: 'CAR',
@@ -95,6 +98,9 @@ export const PromotionManagement: React.FC = () => {
   const [showCycleFilters, setShowCycleFilters] = useState(false);
   const [cyclesError, setCyclesError] = useState('');
   const [showCycleMenu, setShowCycleMenu] = useState(false);
+  const [showCsForm9, setShowCsForm9] = useState(false);
+  const [newCsForm9, setNewCsForm9] = useState<CsForm9>(emptyCsForm9);
+  const [newPosting, setNewPosting] = useState<File | null>(null);
   const [cycleMoveBusy, setCycleMoveBusy] = useState(false);
   const [activeTab, setActiveTab] = useState<'LEADERBOARD' | 'CAR' | 'AO_RATING' | 'HRMO_RANKING' | 'HR_SELECTION' | 'APPLICATIONS'>('LEADERBOARD');
   
@@ -1165,6 +1171,11 @@ export const PromotionManagement: React.FC = () => {
       if (!(Number(newVacantPositions) >= 1) || !(Number(newMaxApplicants) >= 1)) { addToast('Enter the positions to fill and the maximum applicants.', 'WARNING'); return; }
     }
     if (cycleStep === 2 && !newCycleName.trim()) { addToast('Enter a cycle title.', 'WARNING'); return; }
+    // CS Form No. 9 starts from the chosen item; keep anything HR already typed for the same item.
+    if (cycleStep === 2 && linkedPlantilla && newCsForm9.itemNumber !== linkedPlantilla.itemNumber) {
+      setNewCsForm9(csForm9ForItem({ ...linkedPlantilla, district: getPlantillaDistrict(linkedPlantilla.department, linkedPlantilla.division) }));
+      setNewPosting(null);
+    }
     if (cycleStep === 3) {
       if (!newStartDate || !newEndDate) { addToast('Set when the cycle opens and its deadline.', 'WARNING'); return; }
       if (newEndDate < newStartDate) { addToast('The deadline must be on or after the opening date.', 'WARNING'); return; }
@@ -1216,12 +1227,22 @@ export const PromotionManagement: React.FC = () => {
           openTo: newOpenTo === 'DISTRICT' && finalDistrict ? 'DISTRICT' : 'DIVISION',
           maxApplicants: Number(newMaxApplicants) || 10,
           vacantPositions: Number(newVacantPositions) || 1,
+          csForm9: newCsForm9,
         },
       };
       cycleErrors.clear();
       const res = await apiClient.post('/promotions/cycles', payload);
       const createdCycle = res.data?.data;
       addToast(`New promotion cycle '${payload.name}' created for ${finalDistrict} (${finalSchool})! (Track: ${finalTrack === 'TEACHING' ? 'Teaching' : 'Non-Teaching'} | Max Capacity: ${payload.rulesConfigurationJson.maxApplicants} applicants | Vacancies: ${payload.rulesConfigurationJson.vacantPositions} posts | Plantillas: ${activePlantillaNumbers.length} allocated)`, 'SUCCESS');
+      rememberSignatory(newCsForm9);
+      if (newPosting && createdCycle?.id) {
+        try {
+          const postingFile = await attachPosting(createdCycle.id, newPosting);
+          createdCycle.rulesConfigurationJson = { ...(createdCycle.rulesConfigurationJson || {}), postingFile };
+        } catch (err: any) { addToast(`The cycle was created, but the published form was not attached: ${err.message} Attach it from CS Form No. 9 on the cycle.`, 'WARNING'); }
+      }
+      setNewCsForm9(emptyCsForm9());
+      setNewPosting(null);
       setShowConfigModal(false);
       setNewCycleName('');
       setSelectedPlantillaItemForCycle('');
@@ -1552,6 +1573,9 @@ export const PromotionManagement: React.FC = () => {
                         </div>
                         <div className="cd-head__actions">
                           <span className={`ci-status is-${group.toLowerCase()}`}>{GROUP_LABEL[group]}</span>
+                          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowCsForm9(true)}>
+                            {rules.csForm9 ? 'Publication' : isHR ? 'Add publication (CS Form No. 9)' : 'Publication not added'}
+                          </button>
                           {moves.length > 0 && (
                             <div className="cd-menu">
                               <button type="button" className="btn btn-secondary btn-sm" aria-haspopup="menu" aria-expanded={showCycleMenu}
@@ -3268,6 +3292,17 @@ export const PromotionManagement: React.FC = () => {
       )}
 
       {/* MODAL 4: CREATE PROMOTION CYCLE */}
+      {showCsForm9 && selectedCycle && (
+        <CsForm9Dialog
+          cycle={selectedCycle}
+          canEdit={isHR}
+          onClose={() => setShowCsForm9(false)}
+          onSaved={rules => {
+            setSelectedCycle((c: any) => (c ? { ...c, rulesConfigurationJson: rules } : c));
+            setCycles(prev => prev.map(c => (c.id === selectedCycle.id ? { ...c, rulesConfigurationJson: rules } : c)));
+          }}
+        />
+      )}
       {showConfigModal && isHR && (
         <ModalOverlay onDismiss={() => setShowConfigModal(false)} className="modal-overlay">
           <div className="modal animate-scale-in pc-create" role="dialog" aria-modal="true" aria-labelledby="pc-create-title">
@@ -3906,6 +3941,11 @@ export const PromotionManagement: React.FC = () => {
                 </div>
               </section>
               )}
+              {cycleStep === 3 && (
+              <section className="pc-sec">
+                <CsForm9Fields value={newCsForm9} onChange={setNewCsForm9} file={newPosting} onFile={setNewPosting} />
+              </section>
+              )}
               {cycleStep === 4 && (
               <section className="pc-sec">
                 <div>
@@ -3920,6 +3960,7 @@ export const PromotionManagement: React.FC = () => {
                     <div><dt>Positions to fill</dt><dd>{Number(newVacantPositions) || 1}</dd></div>
                     <div><dt>Maximum applicants</dt><dd>{Number(newMaxApplicants) || 10}</dd></div>
                     <div><dt>Applications</dt><dd>{newStartDate ? formatDateString(newStartDate) : '—'} to {newEndDate ? formatDateString(newEndDate) : '—'}</dd></div>
+                    <div><dt>CS Form No. 9</dt><dd>{missingCsForm9(newCsForm9).length ? `Still needs ${missingCsForm9(newCsForm9).join(', ')}` : 'Complete'}{newPosting ? ` · ${newPosting.name} attached` : ''}</dd></div>
                   </dl>
                 </div>
               </section>

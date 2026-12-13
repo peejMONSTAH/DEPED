@@ -13,6 +13,9 @@ import {
   getMyPromotionStatus, generateCarDocument, getAnnexCRequirements, getMyApplications,
 } from '../controllers/promotions.controller';
 
+import { downloadCsForm9, saveCsForm9, uploadPosting, viewPosting } from '../controllers/cs-form-9.controller';
+import { personnelDocumentUpload } from '../middleware/personnel-document-upload.middleware';
+
 const router = Router();
 router.use(authenticate);
 
@@ -24,6 +27,11 @@ router.get('/cycles', authorize('HRMO', 'AO_II', 'TEACHING_PERSONNEL', 'NON_TEAC
 router.post('/cycles', authorize('HRMO'), validateBody(createCycleSchema), createPromotionCycle);
 router.put('/cycles/:id', authorize('HRMO'), updatePromotionCycle);
 router.patch('/cycles/:id', authorize('HRMO'), updatePromotionCycle);
+// CS Form No. 9: the filled request for publication, and the published form attached to the open item.
+router.get('/cycles/:id/cs-form-9', authorize('HRMO', 'AO_II'), downloadCsForm9);
+router.put('/cycles/:id/cs-form-9', authorize('HRMO'), saveCsForm9);
+router.post('/cycles/:id/posting', authorize('HRMO'), personnelDocumentUpload.single('file'), uploadPosting);
+router.get('/cycles/:id/posting', authorize('HRMO', 'AO_II', 'TEACHING_PERSONNEL', 'NON_TEACHING_PERSONNEL'), viewPosting);
 router.get('/cycles/:id/applications', authorize('HRMO', 'AO_II'), getPromotionApplications);
 router.get('/cycles/:id/car-document', authorize('HRMO', 'AO_II'), generateCarDocument);
 router.post('/cycles/:id/generate-document', authorize('HRMO', 'AO_II'), generateCarDocument);

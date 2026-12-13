@@ -67,3 +67,8 @@ Thumbs.db
 # Agent & IDE caches
 .claude/
 
+
+# Generated output (backed up separately, too large for GitHub)
+artifacts/
+output/
+tts/

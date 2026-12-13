@@ -1,0 +1,56 @@
+/* CS Form No. 9 drawn as the printed form: Arial on white, thin black rules, landscape proportions.
+   index.css styles th/td with !important, so the table rules here need it too. */
+.csf9-sheet-scroll { overflow-x: auto; border: 1px solid #DCE6DE; border-radius: 12px; background: #F3F5F4; padding: 12px; }
+.csf9-sheet {
+  min-width: 960px; background: #FFFFFF; color: #000000; padding: 28px 30px 30px;
+  font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.35;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.csf9-sheet p { margin: 0; }
+.csf9-sheet__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.csf9-sheet__code { display: grid; font-style: italic; }
+.csf9-sheet__code strong { font-size: 12px; }
+.csf9-sheet__code span { font-size: 10px; }
+.csf9-sheet__box { border: 1px solid #000; padding: 3px 8px; width: 230px; text-align: center; font-size: 10px; font-style: italic; }
+.csf9-sheet__title { display: grid; justify-items: center; margin-top: 6px; }
+.csf9-sheet__title strong { font-weight: 700; }
+.csf9-sheet__title .is-agency { font-style: italic; font-weight: 700; text-transform: uppercase; }
+.csf9-sheet__to { margin-top: 18px !important; }
+.csf9-sheet__intro { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: end; margin-top: 14px; }
+.csf9-sheet__intro > p { text-indent: 2.5em; align-self: start; }
+.csf9-sheet__sign { display: grid; text-align: center; }
+.csf9-sheet__sign .is-name { border-bottom: 1px solid #000; font-weight: 400; }
+.csf9-sheet__sign .is-date { display: grid; grid-template-columns: 70px 1fr; margin-top: 12px; }
+.csf9-sheet__sign .is-date em { font-style: normal; text-align: right; padding-right: 10px; }
+.csf9-sheet__sign .is-date u { text-decoration: none; border-bottom: 1px solid #000; }
+.csf9-sheet.csf9-sheet .csf9-sheet__table { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
+.csf9-sheet.csf9-sheet .csf9-sheet__table :is(th, td) {
+  border: 1px solid #000 !important; padding: 4px 4px !important; font-size: 11px !important; color: #000 !important;
+  background: #FFFFFF !important; text-transform: none !important; letter-spacing: 0 !important; font-family: Arial, Helvetica, sans-serif !important;
+  vertical-align: middle; overflow-wrap: anywhere; height: auto !important;
+}
+.csf9-sheet.csf9-sheet .csf9-sheet__table th { font-weight: 400 !important; text-align: center; }
+.csf9-sheet.csf9-sheet .csf9-sheet__table thead tr:first-child th { height: 22px !important; }
+.csf9-sheet.csf9-sheet .csf9-sheet__table td { vertical-align: top; height: 190px !important; text-align: left; }
+.csf9-sheet__table td.is-c { text-align: center !important; }
+.csf9-sheet__table td.is-r { text-align: right !important; }
+.csf9-sheet__table td.is-pre { white-space: pre-line; }
+.csf9-sheet__para { margin-top: 12px !important; }
+.csf9-sheet__docs { margin: 14px 0 0; padding-left: 46px; }
+.csf9-sheet__docs li { padding-left: 2px; }
+.csf9-sheet__eop { margin-top: 14px; font-style: italic; display: grid; gap: 4px; }
+.csf9-sheet__address { display: grid; width: 330px; margin: 12px 0 0 24px; text-align: center; }
+.csf9-sheet__address span { border-bottom: 1px solid #000; }
+.csf9-sheet__address span:first-child { border-bottom: 0; }
+.csf9-sheet__address .is-link { color: #0645AD; text-decoration: underline; }
+.csf9-sheet__final { margin-top: 12px !important; }
+@media print {
+  .csf9-sheet-scroll { border: 0; padding: 0; background: none; overflow: visible; }
+  .csf9-sheet { box-shadow: none; min-width: 0; }
+}
+/* Keep the dialog's and the app's text styles out of the printed form. */
+.csf9-sheet.csf9-sheet :is(p, li, span, strong, em, div, u) { font-family: Arial, Helvetica, sans-serif !important; font-size: 12px !important; color: #000 !important; line-height: 1.35 !important; letter-spacing: 0 !important; }
+.csf9-sheet.csf9-sheet .csf9-sheet__code span, .csf9-sheet.csf9-sheet .csf9-sheet__box { font-size: 10px !important; }
+.csf9-sheet.csf9-sheet .csf9-sheet__address .is-link { color: #0645AD !important; }
+.csf9-sheet.csf9-sheet .csf9-sheet__table th { text-align: center !important; vertical-align: middle !important; }
+.csf9-sheet.csf9-sheet .csf9-sheet__table td { vertical-align: top !important; }

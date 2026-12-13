@@ -18,7 +18,7 @@ interface AppDialogProps {
    * one dismiss control per dialog.
    */
   closeButton?: boolean;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   children: React.ReactNode;
 }
 

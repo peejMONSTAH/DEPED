@@ -10,6 +10,7 @@
 }
 .app-dialog--sm { width: min(94vw, 460px); }
 .app-dialog--lg { width: min(96vw, 860px); }
+.app-dialog--xl { width: min(97vw, 1180px); max-height: min(94vh, 1100px); }
 .app-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 16px; border-bottom: 1px solid #E6EDE8; }
 .app-dialog__titles { display: grid; gap: 6px; min-width: 0; }
 .app-dialog__kicker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -21,7 +22,7 @@
 .app-dialog__badge.is-bad { background: #FDE8E6; color: #A1263A; }
 .app-dialog .app-dialog__titles h2 { margin: 0 !important; font-size: 1.75rem !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; font-weight: 800 !important; overflow-wrap: anywhere; }
 .app-dialog.app-dialog .app-dialog__x { flex: none; width: 44px; height: 44px; padding: 0 !important; border-radius: 50% !important; border: 1px solid #DCE6DE !important; background: #fff !important; color: #46574C !important; display: grid !important; place-items: center; box-shadow: none !important; }
-.app-dialog__body { padding: 20px 28px 24px; overflow-y: auto; display: grid; gap: 16px; }
+.app-dialog__body { padding: 20px 28px 24px; overflow-y: auto; display: grid; gap: 16px; align-content: start; grid-auto-rows: max-content; }
 .app-dialog__body p { margin: 0; }
 .app-dialog__foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; padding: 16px 28px 22px; border-top: 1px solid #E6EDE8; background: #FAFCFA; }
 .app-dialog.app-dialog .app-dialog__foot .btn { min-height: 48px; padding: 12px 24px !important; font-size: 1.0625rem !important; }
@@ -40,3 +41,4 @@
   .app-dialog__foot { padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
   .app-dialog__foot .btn { flex: 1 1 0; }
 }
+.app-dialog__facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
